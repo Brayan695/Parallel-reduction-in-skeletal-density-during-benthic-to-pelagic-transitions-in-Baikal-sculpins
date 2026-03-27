@@ -1,0 +1,62 @@
+import csv
+
+# List of model names
+modelNames = ["FC Model", "Cera Model", "Neuro Model", "Dent Model"]
+
+# List to store results for saving
+results = []
+
+for modelName in modelNames:
+    # Get the model node
+    try:
+        modelNode = slicer.util.getNode(modelName)
+    except slicer.util.MRMLNodeNotFoundException:
+        print(f"Model '{modelName}' not found. Skipping.")
+        continue
+
+    # Get the scalar data (thickness values)
+    pointData = modelNode.GetPolyData().GetPointData()
+    thicknessArray = pointData.GetScalars()
+
+    if not thicknessArray:
+        print(f"No thickness scalar data found for '{modelName}'. Skipping.")
+        continue
+
+    # Calculate the average thickness
+    totalThickness = 0
+    numPoints = thicknessArray.GetNumberOfTuples()
+
+    for i in range(numPoints):
+        totalThickness += thicknessArray.GetValue(i)
+
+    averageThickness = totalThickness / numPoints
+
+    # Store the result for saving
+    results.append({
+        "Model Name": modelName,
+        "Average Thickness (raw)": averageThickness,
+        "Average Thickness (formatted)": f"{averageThickness:.2f}"
+    })
+
+    print(f"Average Thickness for '{modelName}': {averageThickness:.2f} mm")
+
+# Print the summary
+print("\nSummary of Average Thickness (mm):")
+for result in results:
+    print(f"{result['Model Name']}: {result['Average Thickness (formatted)']} mm")
+
+# Save the results to a CSV file
+outputFilePath = r"C:\Users\Brayan Gutierrez\Desktop\Lab\Thickness Results\bone_thickness_summary.csv"
+
+with open(outputFilePath, mode='w', newline='') as csvfile:
+    fieldnames = ["Model Name", "Average Thickness (raw)", "Average Thickness (formatted)"]
+    writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
+
+    # Write header
+    writer.writeheader()
+
+    # Write data
+    for result in results:
+        writer.writerow(result)
+
+print(f"\nResults saved to: {outputFilePath}")
