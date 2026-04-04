@@ -13,8 +13,7 @@ hydroxy = read.csv("C:/Users/Brayan Gutierrez/Desktop/Lab/Test/Avg_BMD_Results -
 thickness = read.csv("C:/Users/Brayan Gutierrez/Desktop/Lab/Test/Thickness.csv")
 porosity = read.csv("C:/Users/Brayan Gutierrez/Desktop/Lab/BVF Results/AVG_BVF.csv")
 
-test.tree = read.tree(text = '((((Cottocomephorus_inermis:0.550948,Cottocomephorus_grewingkii:0.28322):3.170856,Paracottus_knerii:1.606325):0.041879,((Comephorus_baikalensis:0.226127,Comephorus_dybowskii:0.331617):0.671369,(((Neocottus_thermalis:0.257491,Asprocottus_platycephalus:0.311074):0.00733,Limnocottus_pallidus:0.235233):0.011743,Batrachocottus_multiradiatus:0.133527):0.237131)):0.049774,Procottus_jeittelesii:1.218391);')
-test.tree$edge.length[is.nan(test.tree$edge.length)] = 1e-8
+test.tree = read.tree(text = "(Batrachocottus_multiradiatus:0.000133527,((Asprocottus_platycephalus:0.000311074,Limnocottus_pallidus:0.000235233)94:1.1743e-05,(((Comephorus_baikalensis:0.000226127,Comephorus_dybowskii:0.000331617)100:0.000671369,(((Cottocomephorus_grewingkii:0.00028322,Cottocomephorus_inermis:0.000550948)100:0.003170856,Paracottus_knerii:0.001606325)100:4.1879e-05,Procottus_jeittelesii:0.001218391)100:4.9774e-05)100:0.000237131,Neocottus_thermalis:0.000257491)94:7.33e-06)100:0.000157714);")
 
 # Tree Pruning
 
@@ -126,10 +125,6 @@ for (bone in bone1) {
   bone_data = subset(mineral, Bone == bone)
   rownames(bone_data) = bone_data$full_name
   
-  # shared_species = intersect(pruned.tree$tip.label, rownames(bone_data))
-  # tree_sub = keep.tip(pruned.tree, shared_species)
-  # bone_data = bone_data[tree_sub$tip.label, ]
-  
   gl1 = phylolm(
     Mean_Hydroxyapatite ~ `Max. Depth (m)`,
     data = bone_data,
@@ -147,10 +142,6 @@ for (bone in bone2) {
   bone_data = subset(thickness, Bone == bone)
   rownames(bone_data) = bone_data$full_name
   
-  # shared_species = intersect(pruned.tree$tip.label, rownames(bone_data))
-  # tree_sub = keep.tip(pruned.tree, shared_species)
-  # bone_data = bone_data[tree_sub$tip.label, ]
-  
   gl2 = phylolm(
     Mean_Thickness ~ `Max. Depth (m)`,
     data = bone_data,
@@ -167,10 +158,6 @@ for (bone in bone2) {
 for (bone in bone2) {
   bone_data = subset(porosity, Bone == bone)
   rownames(bone_data) = bone_data$full_name
-  
-  # shared_species = intersect(pruned.tree$tip.label, rownames(bone_data))
-  # tree_sub = keep.tip(pruned.tree, shared_species)
-  # bone_data = bone_data[tree_sub$tip.label, ]
   
   gl3 = phylolm(
     Mean_BVF ~ `Max. Depth (m)`,
@@ -458,6 +445,3 @@ results = data.frame(
 )
 
 results
-
-
-
